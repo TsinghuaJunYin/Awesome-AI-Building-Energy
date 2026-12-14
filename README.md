@@ -2,7 +2,7 @@
 
 **Papers · Code · Datasets · Metrics · Research Insights**
 
-Physical and hybrid thermal models, load transfer, design surrogates, urban stock models, synthetic data, calibration, and control benchmarks.
+Physical and hybrid thermal models, load transfer, design surrogates, urban stock models, synthetic data, calibration, and control benchmarks.   
  
 [Research synthesis](docs/research-brief.md) · [Study comparisons](docs/evidence.md) · [Data and metrics](docs/benchmarks.md) · [Paper notes](docs/papers.md) · [Code and data](docs/software.md) · [JSON](data/papers.json) · [CSV](data/papers.csv)
 
