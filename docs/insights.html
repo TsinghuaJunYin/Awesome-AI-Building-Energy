@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Insights</title><style>body{max-width:1100px;margin:40px auto;padding:0 24px;font:16px/1.8 system-ui,sans-serif;color:#1f2328}a{color:#0969da}h1,h2{border-bottom:1px solid #d0d7de}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px 12px;text-align:left}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+</style></head><body><nav><a href="../index.html">Home</a> · <a href="../docs/papers.html">Papers</a> · <a href="../docs/insights.html">Insights</a> · <a href="../docs/benchmarks.html">Data and metrics</a></nav><main><h1 id="research-insights">Research Insights</h1>
+<h2 id="1-calibration-and-physics-retain-parameter-and-predictive-interval-meaning">1. Calibration and physics: retain parameter and predictive-interval meaning</h2>
+<ul>
+<li><p><strong>Disturbances and online calibration.</strong> The <a href="https://doi.org/10.1016/j.enbuild.2026.117997">stochastic-volatility RBPF</a> explicitly models disturbances associated with parasitic learning from unmeasured heat gains. Grey-box model selection combines statistical tests with physical interpretation, while NeuralBES evaluates responses to changes in HVAC inputs. Together, these approaches extend calibration from predicted outputs to parameters and dynamic responses.</p>
+<p>Under matched excitation and disturbances, track prediction error, parameter drift, input–output responses, and interval coverage together. This can reveal how models allocate variation between interpretable dynamics and stochastic disturbances. Testing weather changes and equipment operation separately can guide model selection for control and diagnosis.</p>
+</li>
+<li><p><strong>Parameter sets and interval outputs.</strong> Error-domain generation studies compare parameter ensembles with measurements. <a href="https://doi.org/10.1016/j.enbuild.2025.116838">Five probabilistic hybrid models</a> compare coverage and interval width under conformal calibration, while Model Universe uses parameter distributions to train controllers. These approaches connect model identification, forecast risk, and policy robustness.</p>
+<p>Starting from the same observations, construct parameter ensembles, generate prediction intervals, and build training environments. Record observation coverage, interval width, and policy performance under held-out dynamics at each stage. This traces how calibration information moves through model, prediction, and control interfaces.</p>
+</li>
+<li><p><strong>Structures, fields and decisions.</strong> <a href="https://arxiv.org/abs/2604.05904">Neural RC estimation</a> retains thermal-network parameters, <a href="https://arxiv.org/abs/2607.25668">wall PINO</a> predicts fields and material rankings, and <a href="https://doi.org/10.1007/s44515-026-00031-z">federated PINN</a> constrains shared dynamics. Physical information supplies observable intermediate outputs.</p>
+<p>Evaluate identifiability, response direction, rollout stability and design ranking under shared perturbations, then connect a common controller. Ablations and high-fidelity spot checks locate the priors that improve data efficiency and preserve useful decision responses.</p>
+</li>
+</ul>
+<h2 id="2-transfer-and-adaptation-specify-source-buildings-and-deployment-information-budgets">2. Transfer and adaptation: specify source buildings and deployment information budgets</h2>
+<ul>
+<li><p><strong>Source-building scale and update modules.</strong> <a href="https://doi.org/10.1016/j.enbuild.2025.116935">Layer-wise TFT transfer</a> adjusts variable-selection, recurrent, and attention modules separately. Multi-source transfer for shopping malls adds submetering, while seasonal memory uses histories across years. Transfer performance therefore depends on source-building selection, available inputs, and the modules allowed to adapt.</p>
+<p>Fix target-label availability, submeter access, and update counts, then vary source selection and fine-tuning modules independently. This separates gains from transferred representations, metering information, and adaptation compute. Holding out entire buildings and continuous time periods, with per-building gain distributions, can characterize where each strategy applies.</p>
+<p><a href="https://doi.org/10.1145/3744256.3812565">Thermal-GEMs</a> varies source count and history, <a href="https://arxiv.org/abs/2605.29733">cross-building TFT</a> varies freezing, and the <a href="https://arxiv.org/abs/2605.01364">residential physics transformer</a> conditions on static attributes. Source data, target labels and structural information provide complementary resources.</p>
+<p>Build a source-count×history×target-days matrix, adding attribute and control-mode holdouts. Record error, intervals, trainable parameters and compute to map selection boundaries, keeping real buildings and simulated homes separate.</p>
+</li>
+<li><p><strong>Historical retrieval and deployment information.</strong> <a href="https://arxiv.org/abs/2610.31959">WeL-RAC</a> corrects a fixed forecaster using weather–load analogues; continuing-learning approaches update thermal representations. These paths use explicit historical evidence and parameter changes, respectively.</p>
+<p>Match banks, training history and issued weather across retrieval, tuning and combined strategies. Record source cases, correction directions, rejection thresholds and update costs, reporting rare regimes and harmful retrieval separately.</p>
+<p>The <a href="https://arxiv.org/abs/2610.12638">university benchmark</a> identifies retrospective weather and pairs57 evaluation days. <a href="https://arxiv.org/abs/2610.31959">WeL-RAC</a> aligns weather with horizons, while <a href="https://arxiv.org/abs/2602.16926">BEMEval</a> exposes documentation-field provenance.</p>
+<p>Retain creation time, validity time, units and source for every input. Compare retrospective observations, issued forecasts, reconstructed fields and missing inputs. Fit preprocessing on training data and use shared test dates, reporting errors, coverage and preparation costs by building.</p>
+</li>
+</ul>
+<h2 id="3-geometry-and-cities-evaluate-coverage-and-ranking-at-the-output-scale">3. Geometry and cities: evaluate coverage and ranking at the output scale</h2>
+<ul>
+<li><p><strong>Time-varying form and climate response.</strong> <a href="https://doi.org/10.1145/3770855.3819041">SENSE</a> jointly generates building heights and annual energy representations; <a href="https://arxiv.org/abs/2611.17878">DySENSE</a> adds month and climate conditions to dynamic synthesis. The generated object expands from an annual spatial distribution to an energy field that varies over time.</p>
+<p>Keep urban form fixed, exchange climate conditions, and test extreme weather across years to examine the effect of temporal conditioning. Regional totals, individual-building meters, and hourly peaks provide complementary spatial, object-level, and temporal evaluations. Connecting these scales can identify the planning and operational tasks supported by the synthesized outputs.</p>
+</li>
+<li><p><strong>Geometric simplification and compute budgets.</strong> Thermal-response clustering organizes zones by thermal behavior, while pixel-based zoning uses spatial geometry. A <a href="https://doi.org/10.1016/j.enbuild.2026.117839">detailed-versus-simplified geometry comparison</a> shows different sensitivities in whole-building and zone loads. The value of geometric detail is therefore tied to the scale of the target output.</p>
+<p>Fix construction and operating conditions, then compare whole-building energy, zone peaks, daylight control, and retrofit rankings under the same compute budget. Separate window-side, core, and complex boundary regions to identify where additional modeling detail has the greatest effect on the intended output.</p>
+</li>
+<li><p><strong>City totals and building-level rankings.</strong> The <a href="https://doi.org/10.1016/j.buildenv.2025.113886">urban error-balancing study</a> distinguishes error cancellation, batch stability, and individual-building accuracy. DELFT-UBEM validates by archetype and postcode, while earlier window-to-wall-ratio work tracks changes in retrofit shortlists. Regional accounting and individual-building decisions therefore have different evaluation objects.</p>
+<p>At similar aggregate error, compare per-building error distributions, sensitivity to regional partitions, and retrofit rankings. These comparisons can identify configurations suited to urban accounting or building-level screening. Stratifying by building type, age, and data coverage can turn validation results into more specific application choices.</p>
+</li>
+</ul>
+<h2 id="4-data-and-excitation-connect-training-sources-to-real-operation">4. Data and excitation: connect training sources to real operation</h2>
+<ul>
+<li><p><strong>Synthetic data and independent metering.</strong> Monthly-meter calibration can support hourly data generation. A graph-based urban archetype reports 2.77% error against full-resolution simulation, while <a href="https://doi.org/10.1016/j.enbuild.2026.117334">DemAEndGAN</a> generates stochastic hourly demand. The synthesis target, calibration inputs, and reference model jointly define the interpretation of these results.</p>
+<p>Hold out real meters or independent high-fidelity scenarios, and compare peaks, distribution tails, and design rankings to evaluate transfer to practical tasks. Stratify by season and load event, then fix training-set size when testing downstream models. This can locate the sources of benefit from data augmentation.</p>
+</li>
+<li><p><strong>Excitation coverage and predictive control.</strong> <a href="https://doi.org/10.1145/3765611.3815432">BuilDyn</a> makes excitation configurable; the <a href="https://arxiv.org/abs/2609.12853">zero-shot MPC study</a> evaluates control costs across32 simulated targets. Transfer conditions include the states explored by source controls alongside source-building count.</p>
+<p>Fix buildings and simulation duration across routine, random and task-directed excitation, sharing predictors and MPC. Report state coverage, rollout error, violations and objective costs together, stratified by climate and actuator capacity.</p>
+</li>
+</ul>
+<h2 id="5-evaluation-and-risk-connect-verification-resources-to-concrete-benefits">5. Evaluation and risk: connect verification resources to concrete benefits</h2>
+<ul>
+<li><p><strong>Reliability routing and verification.</strong> <a href="https://doi.org/10.1016/j.enbuild.2026.118170">Selective conformal routing</a> sends high-risk building periods to a fallback model or human review, changing the sample distribution handled by the automated system. Retained-sample coverage, prediction error, and fallback cost jointly describe this operational mechanism.</p>
+<p>Plot automation rate, coverage, and total cost together, with random routing and scale-only gating as controls, to quantify the contribution of risk scoring. Tracking routing rates for new buildings and seasonal changes can also guide review budgets and model-update timing.</p>
+</li>
+<li><p><strong>Aggregate errors and task benefits.</strong> <a href="https://arxiv.org/abs/2604.13714">PIF-Net</a> uses patches and error weighting, the <a href="https://arxiv.org/abs/2610.12638">university benchmark</a> separates day types, and <a href="https://arxiv.org/abs/2607.25668">wall PINO</a> tests material rankings. Peaks, holidays and design selection motivate different objectives.</p>
+<p>Match budgets and report MAE, tail errors, peak timing, calibration and decision ranking together. Stratify by day and operating regime, using paired daily or building-level intervals to support choices through both local and aggregate outcomes.</p>
+</li>
+</ul>
+<span hidden id="1-disturbance-models-help-online-calibration-retain-physical-parameter-meaning"></span><span hidden id="10-general-model-selection-depends-on-source-and-target-information-budgets"></span><span hidden id="11-physical-structure-can-be-tested-through-parameters-fields-and-decisions"></span><span hidden id="12-historical-retrieval-and-continuing-updates-support-complementary-adaptation"></span><span hidden id="13-forecast-time-information-specifies-the-comparison-conditions"></span><span hidden id="14-aggregate-errors-and-task-specific-gains-can-share-an-evaluation-panel"></span><span hidden id="2-source-building-information-and-trainable-modules-jointly-shape-transfer-gains"></span><span hidden id="3-time-conditioned-generation-connects-urban-form-with-climate-response"></span><span hidden id="4-parameter-ensembles-and-prediction-intervals-support-distinct-decision-interfaces"></span><span hidden id="5-output-scale-guides-the-computational-budget-for-geometry-simplification"></span><span hidden id="6-urban-totals-and-building-rankings-offer-complementary-validation-views"></span><span hidden id="7-independent-metering-connects-synthetic-data-evaluation-to-real-operation"></span><span hidden id="8-reliability-routing-turns-risk-scores-into-review-resource-allocation"></span><span hidden id="9-excitation-coverage-connects-prediction-with-control"></span></main></body></html>

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data, validation units, and evaluation protocols</title><style>body{max-width:1100px;margin:40px auto;padding:0 24px;font:16px/1.8 system-ui,sans-serif;color:#1f2328}a{color:#0969da}h1,h2{border-bottom:1px solid #d0d7de}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #d0d7de;padding:8px 12px;text-align:left}</style><style>/* classic-blue-theme */
+:root{--paper-accent:#0969DA;--accent:#0969DA;--primary:#0969DA;--link:#0969DA}
+body{color:#202124;background:#fff!important}
+main{background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+h1,h2,h3,h4,strong,b{color:#202124!important}
+h1,h2,h3,h4{border:0!important;box-shadow:none!important}
+a,a:visited{color:#0969DA!important}a:hover{color:#0550AE!important}
+th{color:#202124;background:#F6F8FA}hr{display:none!important}
+.paper-figure,.paper-hero{padding:0!important;margin:38px auto 46px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.resource-navigation{padding:0!important;margin:28px 0 36px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.figure-caption{margin-top:17px!important}.figure-caption strong{color:#202124!important}
+.figure-credit{margin-top:5px!important;color:#57606A!important}
+
+</style></head><body><nav><a href="../index.html">Home</a> · <a href="../docs/papers.html">Papers</a> · <a href="../docs/insights.html">Insights</a> · <a href="../docs/benchmarks.html">Data and metrics</a></nav><main><h1 id="data-validation-units-and-evaluation-protocols">Data, validation units, and evaluation protocols</h1>
+<p><a href="../data/study-protocols.json">Structured protocols</a> · <a href="../data/study-protocols.csv">CSV</a> · <a href="papers.html">Paper notes</a> · <a href="evidence.html">Study comparisons</a>.</p>
+<p>Protocol groups organize study settings. Dataset identities are tracked separately. Each retains task, input/output, original quantities and units, origin/annotation, split, generalization, leakage controls, metrics, baseline/budget, version, official resource link, and license information. Unknown factual fields remain empty; proposed comparisons have a separate field.</p>
+<h2 id="measured-and-simulated-data">Measured and simulated data</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Original scale and target</th>
+<th>Grouping and reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2012.03.003">UCI Energy Efficiency</a></td>
+<td>Twelve base forms, 768 simulated combinations, eight static features; heating/cooling load</td>
+<td>Design-form groups and fixed simulator distribution</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1038/s41597-020-00712-x">Building Data Genome2</a></td>
+<td>1,636 non-residential buildings, 3,053 meters, hourly 2016–2017 data</td>
+<td>Building/site/meter hierarchy, actual end-use units, weather and time zone</td>
+</tr>
+<tr>
+<td><a href="https://papers.nips.cc/paper_files/paper/2023/hash/3f17bf868966df01ca125e5bbc9ee24e-Abstract-Datasets_and_Benchmarks.html">BuildingsBench</a></td>
+<td>900,000 simulated pretraining buildings; seven open measured evaluation sources, over 1,900 real buildings</td>
+<td>Synthetic training and measured test buildings; zero-shot/fine-tuned budgets</td>
+</tr>
+<tr>
+<td><a href="https://neurips.cc/virtual/2026/poster/139420">RESCAST-100K</a></td>
+<td>Approximately 100,000 simulated homes at fifteen minutes, plus five real sources</td>
+<td>Four-day history/one-day forecast; total/HVAC load and indoor temperature separately</td>
+</tr>
+<tr>
+<td><a href="https://neurips.cc/virtual/2026/poster/139484">Smart Buildings Control Suite</a></td>
+<td>Paper scope: eleven commercial buildings and six years</td>
+<td>Replay calibration, interactive simulators, policy KPIs, and actual deployment separately</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://archive.ics.uci.edu/dataset/242/energy+efficiency">UCI data entry</a> and <a href="https://doi.org/10.24432/C51307">data DOI</a> identify the static benchmark; its resource license is CC BY4.0. The <a href="https://data.openei.org/submissions/5859">BuildingsBench data entry</a> identifies simulation-pretraining resources. Data versions bind building IDs, available fields, preprocessing, and task definitions to each experiment.</p>
+<p>Rows, meters, buildings, and overlapping windows have different effective sample units. Split buildings/sites before derived windows when testing new buildings, and retain a complete future block for prospective evaluation. Scaling, imputation, anomaly detection, source selection, class bins, and early stopping are fitted only with the permitted training/adaptation information.</p>
+<h2 id="transfer-and-forecast-information">Transfer and forecast information</h2>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Reported information</th>
+<th>Matched comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117530">CFTR</a></td>
+<td>Five campus buildings and a continuous 3–10% target prefix</td>
+<td>Source buildings, label duration, seasons, residual/normalization fit</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jobe.2025.114695">CNN–Transformer</a></td>
+<td>Five strategies; case setting twelve source months and two target months</td>
+<td>Trainable modules, target labels and seasonal coverage</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2026.127600">PPTL</a></td>
+<td>Two target months and anonymized source observations</td>
+<td>Source selection versus fine-tuning and actual data flow</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jobe.2025.115133">Submeter transfer</a></td>
+<td>Thirteen malls, 2023 hourly data, sixteen similarity measures</td>
+<td>Added meter channels, source selection and target labels</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jobe.2026.117046">BEPP</a></td>
+<td>Fifteen training and five external-site buildings; 24–336 hours</td>
+<td>Controlled corruption, preprocessing, backbone, scaling and units</td>
+</tr>
+</tbody>
+</table>
+<p>Observed future weather, weather forecasts available at issue time, and pre-agreed schedules supply different information. A prospective forecast records the timestamp at which each field becomes visible. Source-selection similarity uses only permitted target inputs; a future target value remains outside fitting and selection.</p>
+<h2 id="physical-models-calibration-and-intervals">Physical models, calibration, and intervals</h2>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Reported setting</th>
+<th>Independent evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.buildenv.2026.115174">Low-order subprocesses</a></td>
+<td>Sixty-six campus buildings, April–October 2022 chilled water</td>
+<td>Subprocess interactions, heating-season and external-campus transfer</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.buildenv.2025.114118">Stochastic thermal learning</a></td>
+<td>One hundred measured buildings</td>
+<td>Forecast horizon, interval width/coverage and held-out buildings</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.scs.2026.107428">Evolutionary calibration</a></td>
+<td>Individual success 43% at CVRMSE below 25%</td>
+<td>Aggregate fit and individual error distributions</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2025.116838">Probabilistic hybrids</a></td>
+<td>Five strategies, five rooms in one dwelling</td>
+<td>Calibration budget, room/season/building grouping</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118098">BIM-linked PCE</a></td>
+<td>Four archetypes; six/thirteen/fourteen uncertain variables</td>
+<td>Input distribution, physical holdout and sensitivity by climate/prototype</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118170">Selective routing</a></td>
+<td>1,104 buildings; 27.15% routed high-risk periods</td>
+<td>Retained 89.73% empirical coverage, all-period accuracy, routed risk and fallback cost</td>
+</tr>
+</tbody>
+</table>
+<p>NMBE and CVRMSE retain the reference mean, aggregation and temporal resolution. MSE and RMSE retain their mathematical distinction and original scaling. Parameter concentration, output coverage, and policy reward robustness describe different uncertainty objects. Conformal tests record calibration size, shifts, subgroup coverage, and the population remaining after selection.</p>
+<h2 id="urban-geometry-and-synthetic-units">Urban, geometry, and synthetic units</h2>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Original scale</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117504">Graph archetypes</a></td>
+<td>4,170 blocks and four groups</td>
+<td>2.77% city error relative to full simulation; block R² 0.622</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118345">DELFT-UBEM</a></td>
+<td>Thirty-five archetypes, sixty-three postal areas, approximately 3,000 buildings</td>
+<td>Aggregated measured validation and local registry/standards mapping</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.scs.2026.108004">Morphology generation</a></td>
+<td>5,466 training models; Wuhan 1,211 candidates and 161 Pareto entries</td>
+<td>Parameter search, generated geometry, independent resimulation and weight sensitivity</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3770855.3819041">SENSE</a></td>
+<td>Four cities, 2,788 two-kilometre tiles, four classes including background</td>
+<td>Annual tile totals; full-data generation and twenty-percent-real-data augmentation</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2611.17878">DySENSE</a></td>
+<td>2,565 initial tiles; 23,880 balanced monthly pairs; twelve months; ten classes</td>
+<td>Twenty-percent tile test; unseen year/city separately; 100m energy units</td>
+</tr>
+</tbody>
+</table>
+<p>The DySENSE twenty-five-percent training example reports mIoU 0.3687→0.4555 and CVRMSE 33.58%→15.31%. These are an mIoU difference of 0.0868 and a CVRMSE decrease of 18.27 percentage points. Monthly paired samples, original tiles, independent buildings, display rows, and future time tests retain their own counts.</p>
+<p>Geometry comparisons retain local-zone loads, whole-building energy, equipment peaks, daylight assumptions, and preprocessing. Weather comparisons retain station/WRF/UWG/sky-temperature sources, years, local assumptions, and propagated load error. A simulated future tariff, retrofit rate, or weather scenario carries its assumed inputs beside the output.</p>
+<h2 id="computational-and-decision-budgets">Computational and decision budgets</h2>
+<p>Report high-fidelity simulator calls, surrogate training, optimizer evaluations, conversion failures, repair effort, and end-to-end runtime separately. The Monte Carlo surrogate study has 700 high-fidelity reference cases; its large surrogate draw count is another budget. Runtime comparisons include hardware, resolution, preprocessing and solver settings.</p>
+<p>Control evaluation fixes weather, occupancy, action space, actuator constraints and baseline. Design evaluation resimulates selected candidates and scores ranking/Pareto outcomes. Urban evaluation uses district totals, individual errors, peaks and retrofit lists according to the final purpose. <a href="https://doi.org/10.1016/j.enbuild.2026.117624">BEPVis</a> usability and <a href="https://doi.org/10.1016/j.enbuild.2026.118185">school benchmarking</a> reference quality complement these numerical tests. <a href="software.html">Code and data</a> collects the corresponding resource links.</p>
+<h2 id="source-target-and-decision-protocols">Source, target and decision protocols</h2>
+<p>Buildings,zones,meters,days,simulations and model comparisons retain distinct units. Static attributes,issued weather,retrospective observations and target labels are recorded by availability.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Inputs and reference</th>
+<th>Scale</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.31959">A Model-Agnostic Correction Framework for Short-Term Building Load Forecasting</a></td>
+<td>Historical loads,covariates and weather summaries; 9 simulated AlphaBuilding/12ASU/10UCF</td>
+<td>31 building_cases; 3 source_datasets; 8 backbones; 4 horizons</td>
+<td>MSE; MAE; R²; retrieval cost</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.13714">An End-to-end Building Load Forecasting Framework with Patch-based Information Fusion Network and Error-weighted Adaptive Loss</a></td>
+<td>Historical loads and environmental features; Two building-load datasets</td>
+<td>2 datasets</td>
+<td>MSE; MAE; RMSE; MAPE; R²; IA</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3744256.3812565">Thermal-GEMs: Generalized Models for Building Thermal Dynamics</a></td>
+<td>Multi-building histories and limited target records; Synthetic and measured sources</td>
+<td>4 multisource_architectures; 16 source_count_regime_lower; 32 source_count_regime_upper; 1 source_history_years</td>
+<td>MAE; source-count sensitivity; fine-tuning cost</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3765611.3815432">BuilDyn: Excitation-Driven Data Generation for Building Thermal Dynamics Modeling and Control</a></td>
+<td>FMUs and excitation settings; BuilDa/FMUs</td>
+<td>1 demonstration_buildings</td>
+<td>State-space coverage; model forecasting; control performance</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.25668">A Physics-Informed Neural Operator for Thermal Ranking of Low-Cost Wall Materials in Hot-Dry Climates</a></td>
+<td>Nine material/boundary parameters; Crank–Nicolson periodic-day references</td>
+<td>5 materials; 9 parameters; 1500 periodic_day_solutions; 150 small_data_PINO_samples; 300 comparison_FNO_samples</td>
+<td>Relative L2; peak inner-surface MAE(K); time lag(h); decrement factor; ranking</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.16926">BEMEval-Doc2Schema: Benchmarking Large Language Models for Structured Data Extraction in Building Energy Modeling</a></td>
+<td>Building documents and schemas; HERSL100/NRELiUnit/NISTNZERTF</td>
+<td>3 source_collections; 2 LLM_variants</td>
+<td>KVOR; schema depth; prompt regime</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.05904">Neural Parameter Estimation of RC Thermal Building Models for Model Predictive Control</a></td>
+<td>Source pretraining and target thermal records; Simulated and real buildings</td>
+<td>8 simulated_buildings; 3 measured_buildings; 2 RC_configurations</td>
+<td>Prediction error; parameter estimation; MPC cost; compute</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.29733">Uncertainty-Aware Transfer Learning for Cross-Building Energy Forecasting: Toward Robust and Scalable District-Level Energy Management</a></td>
+<td>Source/target sub-meter loads; Aalborg education/EMPA NEST</td>
+<td>1 source_buildings; 1 target_buildings; 4 freezing_strategies; 455 probe_trainable_parameters</td>
+<td>TRI; PICP; interval width; error; target data budget</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.12853">Very Exciting: Zero-Shot Model Predictive Control of Buildings via Excitation-Based Generalized Transfer Learning Models</a></td>
+<td>Excited source trajectories; Simulated buildings</td>
+<td>32 simulated_targets</td>
+<td>MPC cost; violations; prediction error</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.01364">Toward a foundational thermal model for residential buildings</a></td>
+<td>Static attributes and dynamic inputs; EnergyPlus/RESSTOCK CityLearn simulation</td>
+<td>247 homes; 100 Texas_homes; 100 California_homes; 47 Vermont_homes; 3 climates; 5 control_modes</td>
+<td>RMSE(°C); MAPE; control-mode transfer</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2610.12638">Machine Learning and Time-Series Foundation Models for Day-Ahead Electricity Forecasting in a University Building</a></td>
+<td>Hourly energy,calendar and retrospective weather; University hourly metering</td>
+<td>1 buildings; 57 test_days; 1368 test_hours</td>
+<td>MAE(kWh); RMSE(kWh); MAPE; paired daily bootstrap; fitting/inference time</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s44515-026-00031-z">Physics-Informed Global Model Development via Federated Learning for Indoor Temperature Prediction Toward Advanced Building Control</a></td>
+<td>Local zone data and RC constraints; Zones and held-out client</td>
+<td>4 target_zones</td>
+<td>RMSE(°C); MAE(°C); one/multi-step error</td>
+</tr>
+</tbody>
+</table>
+<h2 id="simulation-generation-and-transfer-units">Simulation, generation and transfer units</h2>
+<p>The following comparisons connect the unit of analysis to the available target information. Calibration fractions and sample counts are separated from candidate layouts and forecast horizons. The comparison column describes study extensions.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Inputs → outputs</th>
+<th>Scale and units</th>
+<th>Metrics</th>
+<th>Comparison design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2026.128467">Hypercube: A hybrid physics-learning framework for rapid, robust urban building energy modeling</a></td>
+<td>GIS footprints, heights, uses and contextual attributes → Building and district energy, thermal characteristics and computational cost</td>
+<td>3071 Paris buildings; 2161 San Francisco buildings</td>
+<td>Building/district energy error; runtime</td>
+<td>Evaluation separates building error, district totals and runtime; the reported 28-fold speedup belongs to the study workflow. Transfer comparisons can vary climate, urban form and representative-unit count separately.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.buildenv.2026.115340">Multi-objective optimisation of building envelopes: A surrogate-assisted three-tier verification framework</a></td>
+<td>Envelope variables, materials, orientation and climate conditions → Multi-objective candidates and staged physical evaluation</td>
+<td>3 climate cases; 789 Pareto designs</td>
+<td>Effective U-value; EUI; daylight; feasibility; hypervolume</td>
+<td>Effective U-value, whole-building EUI and daylight outcomes are reported at their respective stages. Surrogate ranking, feasibility, hypervolume and external simulation jointly describe the transition from search to physical verification.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.scs.2026.108004">From optimization to generation: A machine learning and morphology-constrained GAN framework for improving energy and thermal performance in residential clusters</a></td>
+<td>Cluster morphology and climate conditions → Spatial layouts and four performance outcomes</td>
+<td>5466 cluster samples; 5 climate zones; 1211 Wuhan candidate layouts; 161 Wuhan Pareto solutions</td>
+<td>EUI; SEGI; NEUI; OTCA; surrogate R2; TOPSIS</td>
+<td>The study unit is a residential cluster. EUI, solar generation intensity, net energy intensity and outdoor thermal comfort autonomy are distinct outcomes. Surrogate accuracy, generated-layout re-simulation and preference ranking form three comparison stages.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.engappai.2026.115920">Large language model-enhanced multimodal fusion for building energy consumption forecasting</a></td>
+<td>Energy time series and textual metadata → Building energy forecasts</td>
+<td>1 office buildings</td>
+<td>MSE</td>
+<td>Evaluation uses one office building. Comparisons can fix the base predictor while varying metadata, text encoding and routing, then extend semantic-transfer analysis through building-held-out tests.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.scs.2026.107589">Automated urban energy assessment: From thermal flyover to AI-driven retrofit prioritization for sustainable cities</a></td>
+<td>Single-pass thermal imagery, spatial features and EPC attributes → EUI evaluation and thermal–EPC discrepancy screening</td>
+<td>1190 filtered regression samples</td>
+<td>EUI regression error; anomaly-ranking AUC</td>
+<td>Main regression and anomaly screening use separate evaluations. The main analysis retains 1,190 samples after high-EUI filtering. Tail-screening AUC describes diagnostic ranking; annual EUI regression and meter-based validation are reported separately.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117530">A cross-building few-shot energy load forecasting framework via transferable temporal learning and residual correction</a></td>
+<td>Source loads, physical/operational features and contiguous target calibration prefixes → Target-building load forecasts and residual corrections</td>
+<td>5 campus buildings</td>
+<td>RMSE; target calibration fraction</td>
+<td>Target calibration uses 3%–10% of the series. Comparisons can fix the prefix and source-building pool, separate transfer, hour–season correction and ensemble weighting, and test new campuses and climates independently.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.aei.2026.104579">Rethinking keys in data-driven short-term building energy predictions: Towards standardized methods for data preparation, model training and evaluation</a></td>
+<td>Measured series from 32 buildings and data-processing configurations → 24-hour-ahead forecasts and pipeline comparisons</td>
+<td>32 measured buildings; 8 research questions; 24 forecast horizon hours</td>
+<td>Forecast error; ranking stability</td>
+<td>Comparison units include buildings, forecast horizons and complete analytical pipelines. Fixing held-out buildings and test dates allows separate tests of imputation, normalization, training size and error aggregation, including ranking stability.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117472">Physics vs structure: A systematic benchmark of learning strategies for multi-zone building thermal dynamics</a></td>
+<td>Multi-zone commercial-building emulator trajectories and data budgets → Short- and long-term thermal-dynamics predictions</td>
+<td>5 model families</td>
+<td>Short/long-horizon prediction error; runtime; physical consistency</td>
+<td>Decoupled nonlinear models achieve strong prediction and out-of-distribution results in most tests for the studied building type. Physical consistency, coupling, data budget and development cost can jointly guide scenario-specific model selection.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.eswa.2026.131658">Warming up cold starts for building energy forecasting: Federated training with Bayesian regularization and expectation-maximization</a></td>
+<td>Distributed building-load series and client partitions → Load forecasts for participating and new clients</td>
+<td></td>
+<td>Per-building forecast error; communication; local training cost</td>
+<td>Comparisons can specify target inputs, label budgets and client splits while reporting per-building errors, communication and local training cost. Data-access rules and privacy mechanisms receive separate descriptions.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jobe.2025.114695">Cross-building energy consumption forecasting with deep transfer learning</a></td>
+<td>Source-building series and labeled target adaptation data → Adapted target-building energy forecasts</td>
+<td>5 transfer strategies; 12 source data months; 2 target data months</td>
+<td>Forecast error; transfer improvement; adaptation budget</td>
+<td>The case includes 12 months of source data and two months of target data. Comparisons can jointly report target labels, trainable parameters and per-building error; the maximum transfer improvement concerns the case forecasting metric.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="inputs-outputs-and-independent-comparison-units">Inputs, outputs and independent comparison units</h2>
+<p>These protocols organize input/output definitions and evaluation designs. Comparisons fix the relevant data, operation and computation budgets, then vary a specific mechanism. The metric column identifies evaluation quantities; the comparison column describes experiments that can be carried out.</p>
+<table>
+<thead>
+<tr>
+<th>Study</th>
+<th>Inputs → outputs</th>
+<th>Scale and units</th>
+<th>Metrics</th>
+<th>Comparison design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2026.127998">A graph-based Seq2Seq framework for causal discovery and out-of-distribution forecasting in building energy systems</a></td>
+<td>Multivariate operational histories, controllable variables and BOPTEST regimes → Multi-step energy trajectories and counterfactual scenarios</td>
+<td></td>
+<td>Forecast error; regime-shift error; graph-learning runtime</td>
+<td>Fix history and forecast horizons in BOPTEST v0.9.0, then vary graph structure, encoder and control regime separately. Compare in-distribution error, regime-shift error and graph-learning cost.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2025.127289">AI-empowered prediction of office building energy use from single-view conceptual images for early-stage design</a></td>
+<td>Single-view office concept images and reconstructed 3D voxels → Early-stage office energy predictions</td>
+<td></td>
+<td>Reconstruction error; energy prediction error; design ranking</td>
+<td>Hold construction, HVAC and schedules fixed while evaluating 3D reconstruction and energy regression separately. Hold out forms and views; compare voxel representation, masked pretraining and contrastive learning, including error propagation into design rankings.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.eswa.2026.131969">RCBldGH: Integrating enhanced RC thermal networks to parametric modeling and design for rapid building energy simulation and optimization</a></td>
+<td>Grasshopper geometry, zone parameters, hourly solar radiation and shading → 7R1C thermal-network loads and form-optimization evaluations</td>
+<td></td>
+<td>Load correlation; load bias; design ranking; single-thread runtime</td>
+<td>Compare RC calculations and EnergyPlus under shared weather, zones and operation. Report correlation, load bias and design ranking together, alongside time steps and single-thread runtime, to connect rapid screening with detailed resimulation.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.aei.2026.105015">A Transferable and Interpretable CNN-Based Multimodal Framework Integrating Floor-Plan Images and Energy-Efficiency Features for Early-Stage Building Energy Modeling</a></td>
+<td>Residential floor-plan images and numerical efficiency features → Building energy regression and feature interpretation</td>
+<td></td>
+<td>Energy prediction error; cross-city transfer; feature attribution</td>
+<td>Split tests by building and city, fix the target-label budget and compare images, numerical features and their fusion. Report transfer accuracy and saliency separately; assess design-variable changes through matched simulation.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2026.106882">Semi-automated reconstruction and editing of building energy models from vector floor plans</a></td>
+<td>Vector floor plans, supplied vertical dimensions and language editing instructions → Spatial topology, editable gbXML and simulation outputs</td>
+<td></td>
+<td>Geometry/topology accuracy; runnable-model rate; energy agreement; editing effort</td>
+<td>Evaluate wall extraction, space closure, topology, gbXML execution and energy agreement as successive stages. Editing tests preserve geometry-to-operation correspondence and record manual inputs, successful conversion rates and correction effort.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.aei.2026.104529">Bench2X: A two-stage explainable AI framework for building end-use energy benchmarking</a></td>
+<td>Building attributes, weather and end-use information → Peer-group end-use energy benchmarks</td>
+<td></td>
+<td>End-use prediction error; group stability; benchmark ranking</td>
+<td>Fit clustering and preprocessing within the training partition, then evaluate end uses on independent buildings. Vary group granularity, ensemble prediction and task dependencies; report end-use errors, group stability and benchmark rankings.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.buildenv.2026.114384">Operational day-ahead load forecasting using graph-based data-driven urban building energy modeling</a></td>
+<td>Campus multi-building load histories and building graphs → Building-wise day-ahead load trajectories</td>
+<td></td>
+<td>Building forecast error; district peak error; missing-data robustness</td>
+<td>Share temporal backbones and training budgets across GCN, GAT, GraphSAGE and adjacency choices. Stratify single/multi-building tests, contiguous missingness and extreme weather; compare building errors, district peaks and robustness.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118177">Component-wise similarity analysis and component-level transfer learning for building energy consumption prediction</a></td>
+<td>Source/target loads, VMD bands and available target observations → Target forecasts after component-level transfer</td>
+<td></td>
+<td>Band-wise and total-load error; peak timing; adaptation budget</td>
+<td>Ablate component-weighted DTW selection, long/short-term branches and tuning separately. Fix target-label periods and parameter budgets; evaluate bands, total loads and peak timing, tracking seasonal changes in selected sources.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117630">A simulation-informed data-driven thermal zoning automation framework for urban building energy modeling with applications to community-scale and archetype-based modeling</a></td>
+<td>Simulated intrinsic space-temperature responses, construction and operation → Thermal-response zones and urban building energy</td>
+<td></td>
+<td>Zone count; building/district energy error; preprocessing and simulation runtime</td>
+<td>Compare K-medoids, hierarchical clustering and geometric zoning under shared construction and schedules. Include preliminary simulation in the budget; report zone count, building-meter error, district error and runtime.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.apenergy.2026.127549">Urban-scale estimation of window-to-wall ratio from street view imagery via computer vision for improved building energy modeling</a></td>
+<td>Street-view facade images and manual window-to-wall-ratio annotations → Facade window-to-wall ratios and updated urban energy estimates</td>
+<td></td>
+<td>Window-to-wall-ratio error; building energy error; retrofit ranking</td>
+<td>Stratify image tests by occlusion, glare and contrast; retain both all-building and improved-subset energy results. Compare default, visual and manually referenced ratios under shared archetypes and weather, including retrofit rankings.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117285">Machine learning-enhanced hybrid modeling approach for better identification of a building thermal network model and improved prediction</a></td>
+<td>States, inputs and disturbances generated by a measured-data-calibrated model → Thermal-network identification, disturbance estimates and temperature forecasts</td>
+<td></td>
+<td>Identification error; disturbance error; temperature error; rollout stability</td>
+<td>Use paired ablations of model structure, disturbance predictors and selection tests. Track known simulated parameters, temperature residuals and rollout stability, then assess prediction/control contributions on independent operating periods.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.scs.2026.107187">A scalable and efficient framework for city-scale building energy modeling with microclimate considerations</a></td>
+<td>Block morphology, TMY, UWG-corrected weather and neighboring shading → Block and city building energy</td>
+<td></td>
+<td>Weather-boundary change; block/city energy; runtime</td>
+<td>Cross weather correction with neighboring shading while fixing archetypes and operation. Measure boundary-weather changes, block-load differences, city totals and computational cost to connect local-climate treatment with urban modeling choices.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117969">CUBE: An open-source calculator for urban building energy enabling city-scale modeling and batch simulation</a></td>
+<td>Multi-source city stock, geometry and spatial attributes → Repaired building models, batch simulations and spatial outputs</td>
+<td></td>
+<td>Runnable-model fraction; per-building time; throughput; meter agreement</td>
+<td>Retain sample denominators through data fusion, topology repair, model generation and parallel simulation. Evaluate runnable-model fractions, per-building processing time, city throughput and meter agreement by city and input completeness.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2025.116623">Physics-informed neural ordinary differential equations for multi-zone residential thermal modeling</a></td>
+<td>Residential thermostat observations, irregular timestamps and local heat inputs → Multi-zone continuous-time temperatures and input attributions</td>
+<td></td>
+<td>Temperature prediction error; sampling robustness; rollout stability; response direction</td>
+<td>Fix residences and observation duration, then vary sampling intervals, physical masks and local inputs. Report one-step error, rollout stability and heating/solar response directions, followed by action outcomes under a shared controller.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117997">Preventing parasitic learning in online identification of building RC thermal models: A stochastic-volatility Rao–Blackwellized particle filter</a></td>
+<td>Semi-synthetic/real-building input-output data, RC states and latent gains → Online RC parameters, states and prediction intervals</td>
+<td></td>
+<td>Parameter drift; input-output prediction error; interval score</td>
+<td>Use the semi-synthetic five-state case for parameter references and the real four-state case for input-output validation. Fix particles and observations; ablate stochastic volatility and track parameter drift, prediction error and interval scores under changing gains.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117017">TSDAM: A time-series domain adaptation model for building energy prediction under data scarcity</a></td>
+<td>Source-building time series, weather and tiered target labels → Target-building load forecasts</td>
+<td></td>
+<td>Building-wise forecast error; target-label budget; adaptation cost</td>
+<td>Report target-label counts separately for mild, severe and extreme scarcity. Share source-building splits; ablate multiscale features, weather attention and the stochastic adapter, plotting building-wise error against labels and adaptation cost.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117334">DemAEndGAN: Cross-modal hourly building energy demand prediction with autoencoders and generative adversarial networks</a></td>
+<td>Axonometric building images and urban context → Stochastic hourly demand and latent design variations</td>
+<td></td>
+<td>Hourly distribution agreement; peak demand; design ranking</td>
+<td>Fix materials, systems and schedules associated with each image; compare geometry-VAE and conditional-generation modules. Evaluate hourly distributions, peaks and design rankings against independent simulations/meters, holding out forms and urban contexts.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117033">Surrogate model evaluation and building energy benchmarking for commercial buildings</a></td>
+<td>OpenStudio/EnergyPlus efficiency-parameter samples and climate → Small-office and strip-mall energy benchmarks</td>
+<td></td>
+<td>Electricity/natural-gas prediction error; efficiency ranking</td>
+<td>Evaluate building types, six HVAC systems and electricity/natural-gas targets separately. Share simulations and test partitions while comparing interactions, transformations, piecewise fits and regularization; assess surrogate error and efficiency rankings together.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117913">Understanding and improving building energy prediction via data characteristic analysis and adaptive training data reconstruction</a></td>
+<td>Loads from four public-building types and training-period pattern descriptors → Energy forecasts and interpretations after training-set reconstruction</td>
+<td></td>
+<td>Forecast error by regime; training-set size; selection cost</td>
+<td>Fit similarity, feature selection and model selection within training data, then test on contiguous periods. Separate transition and stable regimes; compare fixed training sets, similarity reconstruction and automatic selection by error and sample cost.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jobe.2026.115231">Uncertainty-aware hybrid modeling for spatial thermal forecasting in historic buildings with incomplete structural information</a></td>
+<td>Sparse historic-building temperatures, spatial relations and environmental inputs → Spatial multi-step temperature forecasts and uncertainty</td>
+<td></td>
+<td>Temperature error; interval coverage and width; room-wise transfer</td>
+<td>Use room and contiguous-time holdouts to compare graph attention, Bayesian LSTM and their combination. Track temperature error, interval width and coverage by monitoring density, progressing from main rooms to additional rooms and new buildings.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.engappai.2026.114240">Machine learning-based forecasting of campus building energy consumption under climate change scenarios: Toward sustainable energy management</a></td>
+<td>Historical loads from one campus building and SSP5-8.5 weather scenarios → Historical electricity forecasts and 2028–2048 scenario projections</td>
+<td></td>
+<td>Historical forecast error; scenario sensitivity; peak change</td>
+<td>Share TPE tuning budgets across RF, MLP and LSTM in historical tests. Vary weather, operation and occupancy assumptions in future projections; report historical fit, scenario sensitivity and peak changes with explicit years and scenario labels.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.buildenv.2025.114011">Quantifying urban building shading effect for data-driven building energy modeling</a></td>
+<td>Building attributes, weather and shading descriptors aggregated by direction/time → Monthly building energy predictions</td>
+<td></td>
+<td>Monthly energy error; shading-feature cost; density-wise transfer</td>
+<td>Share buildings, weather and predictors while comparing annual, directional and finer-time shading summaries. Hold out types and densities; relate descriptor cost to monthly error and dense-block gains, retaining simulation and meter references separately.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118051">Temporal graph convolutional networks with morphological adjacency matrix: microclimate prediction for building energy modeling</a></td>
+<td>Multi-station weather, coordinates and morphology-based adjacency → Microclimate sequences and building-energy boundary inputs</td>
+<td></td>
+<td>Weather forecast error; extreme-period error; downstream load error</td>
+<td>Separate sliding windows by station and contiguous period; compare single-station GRU, multi-station GRU and morphology graphs. Evaluate weather errors, extremes and downstream loads, varying adjacency construction to locate spatial-information gains.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118271">Building energy prediction under future climate scenarios: A Hybrid multi-scale graph–temporal framework with physics-based corrections</a></td>
+<td>Historical loads, feature-relation graphs and future weather/operation assumptions → Component loads and physically corrected future energy projections</td>
+<td></td>
+<td>Historical load error; scenario range; peak ranking</td>
+<td>Compare decomposition, feature graphs and BiLSTM on historical peaks and transitions. Add empirical weather relations, thermal corrections and operation corrections separately in future projections, recording energy ranges and peak rankings across assumptions.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117984">An AI-augmented urban building energy Modeling framework integrating physics-based simulation, machine learning, and computer vision: The CityEnerTwin UBEM module</a></td>
+<td>Facade semantics, urban stock and local archetypes → Physics simulations, learned surrogates and city scenarios</td>
+<td></td>
+<td>Attribute accuracy; building/city energy error; module coverage; runtime</td>
+<td>Track errors through visual attributes, archetype mapping, physics simulation and surrogate prediction. Compare module combinations by city and input coverage, fixing hidden construction, systems and schedules and reporting building and city outcomes.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2025.116864">Physics-informed neural networks with continuous-time thermal modelling for model predictive control of building energy systems in demand response</a></td>
+<td>BOPTEST heat-pump observations, continuous-time thermal equations and control constraints → Temperature forecasts and heat-pump MPC actions</td>
+<td></td>
+<td>Temperature error; MPC cost; comfort violations</td>
+<td>Cross training-data amount with physics-loss weight under shared MPC objectives, constraints and weather. Record one/multi-step temperature errors, typical/peak-period costs and comfort violations to connect prediction quality with closed-loop decisions.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.118185">A nonparametric least squares method for flexible modeling and benchmarking of energy performance in school buildings</a></td>
+<td>School attributes, operating conditions and energy → Mixed-curvature response functions and efficiency benchmarks</td>
+<td></td>
+<td>Benchmark prediction error; extrapolation stability; ranking</td>
+<td>Compare NLS-cave, NLS-vex and conventional regression on shared school partitions. Fix regularization-selection budgets; evaluate error, extrapolation stability and benchmark rankings across sample counts and attribute ranges.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.scs.2026.107903">Diagnosing peer-group misfit in registry-based urban building energy benchmarks</a></td>
+<td>Registry uses, annual energy and monthly load shapes → Heterogeneity diagnoses within registered peer groups</td>
+<td></td>
+<td>Within-group dispersion; year-to-year stability; benchmark ranking</td>
+<td>Combine annual structure, persistent-load composition and seasonal response, testing recurring deviations on independent years. Compare original and refined groups by stability, within-group dispersion and rankings, recording group sizes.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117763">A data-driven iterative digital twin framework for dynamic building energy performance: Integrating virtual sensing and anomaly diagnosis</a></td>
+<td>Spatiotemporal heterogeneous graphs of rooms, equipment, walls and sensors → Virtual sensing, anomaly diagnoses and iterative performance updates</td>
+<td></td>
+<td>Sensing error; diagnosis performance; update cost; missing-data robustness</td>
+<td>Evaluate sensing, diagnosis, optimization and updates separately, logging available inputs at each iteration. Separate three GEP III offices from the real-building case and injected missingness from actual sensor failures; record errors and update costs.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117435">From physics to machine learning in forecasting thermal load of a district-heated residential building: Assessment of different methods and influence of input data</a></td>
+<td>Weather, control regimes and loads from a district-heated residence → Heating-load forecasts and performance across control regimes</td>
+<td></td>
+<td>Heating-load forecast error; bias; control-regime transfer</td>
+<td>Separate 2018–2021 weather-based control from 2021–2024 predictive control. Compare calibrated EnergyPlus, NARX and equivalent-temperature models by horizon, bias and regime change under shared weather availability and tuning budgets.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.enbuild.2026.117148">A dynamic time warping-enhanced transfer learning framework for cooling load prediction in data-scarce buildings: a multi-building case study</a></td>
+<td>Multi-building cooling loads, operation features and available target histories → Source selection and target cooling-load forecasts</td>
+<td></td>
+<td>Cooling-load forecast error; source-selection stability; target-label budget</td>
+<td>Compare multidimensional DTW source selection within shared target-history windows, fixing tuning labels and model budgets. For LSTM and LightGBM, include target-only, transfer and source-selection controls; report building-wise errors and seasonal stability.</td>
+</tr>
+</tbody>
+</table></main></body></html>
