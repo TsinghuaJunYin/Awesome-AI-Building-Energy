@@ -589,7 +589,7 @@ Figure 2 · Patrick Emami et al. · [Paper](https://papers.nips.cc/paper_files/p
 
   [Paper](https://doi.org/10.1016/j.engappai.2026.115920)
 
-  RECAP fuses time series and textual metadata through two-stage cross-attention and sparse lexical routing. Evaluation in one ultra-low-energy office reports an approximately 7% MSE improvement.
+  RECAP fuses time series and textual metadata through two-stage cross-attention and sparse lexical routing. Evaluation in one ultra-low-energy office reports an approximately 7% MSE improvement. 
 
 - **[2026-10] [Scheduled adaptive recalibration for sustainable and accurate demand forecasting in urban building energy management](https://doi.org/10.1016/j.scs.2026.107783)** · *Sustainable Cities and Society*
 
