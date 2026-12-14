@@ -124,7 +124,7 @@ Figure 3 · Patrick Emami et al. · [Paper](https://papers.nips.cc/paper_files/p
 
 Figure 4 · Patrick Emami et al. · [Paper](https://arxiv.org/html/2307.00142v3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-### 3. Geometry and cities: evaluate coverage and ranking at the output scale
+### 3. Geometry and cities: evaluate coverage and ranking at the output scale 
 
 - **Time-varying form and climate response.** [SENSE](https://doi.org/10.1145/3770855.3819041) jointly generates building heights and annual energy representations; [DySENSE](https://arxiv.org/abs/2611.17878) adds month and climate conditions to dynamic synthesis. The generated object expands from an annual spatial distribution to an energy field that varies over time.
 
